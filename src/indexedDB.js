@@ -4,6 +4,7 @@ export function openDatabase() {
 
     request.onupgradeneeded = (event) => {
       const db = event.target.result;
+
       if (!db.objectStoreNames.contains("transactions")) {
         db.createObjectStore("transactions", {
           keyPath: "id",
@@ -15,35 +16,77 @@ export function openDatabase() {
       resolve(event.target.result);
     };
 
-    request.onerror = (event) => {
+    request.onerror = () => {
       reject("Error opening DB");
     };
   });
 }
 
 export async function saveDBTransaction(transaction) {
-  const db = await openDatabase();
+  try {
+    const db = await openDatabase();
 
-  // Access to transactions store
-  // Save new item into transations strore
+    return new Promise((resolve) => {
+      const tx = db.transaction("transactions", "readwrite");
 
-  // return a promise and handle resolve and reject
+      const store = tx.objectStore("transactions");
+      const request = store.put(transaction);
+
+      request.onsuccess = () => {
+        resolve(true);
+      };
+
+      request.onerror = () => {
+        resolve("Failed to save");
+      };
+    });
+  } catch (error) {
+    return "Failed to save";
+  }
 }
 
 export async function getDBTransactions() {
-  const db = await openDatabase();
+  try {
+    const db = await openDatabase();
 
-  // Access to transactions store
-  // get all transactions data
+    return new Promise((resolve) => {
+      const tx = db.transaction("transactions", "readonly");
 
-  // return a promise and handle resolve and reject
+      const store = tx.objectStore("transactions");
+      const request = store.getAll();
+
+      request.onsuccess = () => {
+        resolve(request.result);
+      };
+
+      request.onerror = () => {
+        resolve("Failed to fetch");
+      };
+    });
+  } catch (error) {
+    return "Failed to fetch";
+  }
 }
 
 export async function deleteDBTransaction(id) {
-  const db = await openDatabase();
+  try {
+    const db = await openDatabase();
 
-  // Access to transactions store
-  // remove specific transaction row with id
+    return new Promise((resolve) => {
+      const tx = db.transaction("transactions", "readwrite");
 
-  // return a promise and handle resolve and reject
+      const store = tx.objectStore("transactions");
+      const request = store.delete(id);
+
+      request.onsuccess = () => {
+        resolve(true);
+      };
+
+      request.onerror = () => {
+        resolve("Failed to delete");
+      };
+    });
+  } catch (error) {
+    return "Failed to delete";
+  }
 }

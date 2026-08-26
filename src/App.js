@@ -5,7 +5,7 @@ function App() {
   return (
     <>
       <div className="header">
-      <img src={logo} alt="logo" />
+        <img src={logo} alt="logo" />
         <h2>Quera Finance List</h2>
       </div>
       <TransactionsList />
