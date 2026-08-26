@@ -5,12 +5,12 @@ export async function getServerTransactions() {
     const response = await fetch(API_URL);
 
     if (!response.ok) {
-      throw new Error();
+      throw new Error("Failed to fetch");
     }
 
     return await response.json();
   } catch (error) {
-    return "Failed to fetch";
+    throw new Error("Failed to fetch");
   }
 }
 
@@ -25,11 +25,11 @@ export async function sendTransactionToServer(transaction) {
     });
 
     if (!response.ok) {
-      throw new Error();
+      throw new Error("Failed to save");
     }
 
     return await response.json();
   } catch (error) {
-    return "Failed to save";
+    throw new Error("Failed to save");
   }
 }

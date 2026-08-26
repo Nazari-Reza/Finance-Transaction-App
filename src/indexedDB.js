@@ -23,70 +23,61 @@ export function openDatabase() {
 }
 
 export async function saveDBTransaction(transaction) {
-  try {
-    const db = await openDatabase();
+  const db = await openDatabase();
 
-    return new Promise((resolve) => {
-      const tx = db.transaction("transactions", "readwrite");
+  return new Promise((resolve) => {
+    const transactionDB = db.transaction("transactions", "readwrite");
 
-      const store = tx.objectStore("transactions");
-      const request = store.put(transaction);
+    const store = transactionDB.objectStore("transactions");
 
-      request.onsuccess = () => {
-        resolve(true);
-      };
+    const request = store.add(transaction);
 
-      request.onerror = () => {
-        resolve("Failed to save");
-      };
-    });
-  } catch (error) {
-    return "Failed to save";
-  }
+    request.onsuccess = () => {
+      resolve(true);
+    };
+
+    request.onerror = () => {
+      resolve("Failed to save");
+    };
+  });
 }
 
 export async function getDBTransactions() {
-  try {
-    const db = await openDatabase();
+  const db = await openDatabase();
 
-    return new Promise((resolve) => {
-      const tx = db.transaction("transactions", "readonly");
+  return new Promise((resolve) => {
+    const transactionDB = db.transaction("transactions", "readonly");
 
-      const store = tx.objectStore("transactions");
-      const request = store.getAll();
+    const store = transactionDB.objectStore("transactions");
 
-      request.onsuccess = () => {
-        resolve(request.result);
-      };
+    const request = store.getAll();
 
-      request.onerror = () => {
-        resolve("Failed to fetch");
-      };
-    });
-  } catch (error) {
-    return "Failed to fetch";
-  }
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+
+    request.onerror = () => {
+      resolve("Failed to fetch");
+    };
+  });
 }
 
 export async function deleteDBTransaction(id) {
-  try {
-    const db = await openDatabase();
+  const db = await openDatabase();
 
-    return new Promise((resolve) => {
-      const tx = db.transaction("transactions", "readwrite");
+  return new Promise((resolve) => {
+    const transactionDB = db.transaction("transactions", "readwrite");
 
-      const store = tx.objectStore("transactions");
-      const request = store.delete(id);
+    const store = transactionDB.objectStore("transactions");
 
-      request.onsuccess = () => {
-        resolve(true);
-      };
+    const request = store.delete(id);
 
-      request.onerror = () => {
-        resolve("Failed to delete");
-      };
-    });
-  } catch (error) {
-    return "Failed to delete";
-  }
+    request.onsuccess = () => {
+      resolve(true);
+    };
+
+    request.onerror = () => {
+      resolve("Failed to delete");
+    };
+  });
 }
